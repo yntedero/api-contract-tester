@@ -90,14 +90,16 @@ export function useMockData() {
 
   function generateInteger(schema: SchemaObject): number {
     const min = schema.minimum ?? 0
-    const max = schema.maximum ?? 1000
-    return faker.number.int({ min, max })
+    const defaultMax = Math.max(min + 1000, 1000)
+    const max = schema.maximum ?? defaultMax
+    return faker.number.int({ min, max: Math.max(min, max) })
   }
 
   function generateNumber(schema: SchemaObject): number {
     const min = schema.minimum ?? 0
-    const max = schema.maximum ?? 10000
-    return faker.number.float({ min, max, fractionDigits: 2 })
+    const defaultMax = Math.max(min + 10000, 10000)
+    const max = schema.maximum ?? defaultMax
+    return faker.number.float({ min, max: Math.max(min, max), fractionDigits: 2 })
   }
 
   function generateArray(schema: SchemaObject): unknown[] {

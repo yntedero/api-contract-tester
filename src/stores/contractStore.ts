@@ -141,6 +141,7 @@ export const useContractStore = defineStore('contract', () => {
     if (!result.success) {
       parseError.value = result.error
       schemaLoaded.value = false
+      endpoints.value = []
       return false
     }
 
